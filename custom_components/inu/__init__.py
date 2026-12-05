@@ -5,11 +5,14 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .api import InuClient
-from .const import DOMAIN, KEY, PLATFORMS
+from .const import DOMAIN, KEY, PLATFORMS, WAKE_MAC, WAKE_PLATFORMS
 from .coordinator import InuCoordinator
 
 
 async def async_setup_entry(hass, entry):
+    if WAKE_MAC in entry.data:
+        await hass.config_entries.async_forward_entry_setups(entry, WAKE_PLATFORMS)
+        return True
     coordinator = InuCoordinator(hass, entry, InuClient(async_get_clientsession(hass), entry.data[KEY]))
     await coordinator.async_restore()
     await coordinator.async_config_entry_first_refresh()
@@ -71,6 +74,8 @@ async def async_setup_entry(hass, entry):
 
 
 async def async_unload_entry(hass, entry):
+    if WAKE_MAC in entry.data:
+        return await hass.config_entries.async_unload_platforms(entry, WAKE_PLATFORMS)
     coordinator = entry.runtime_data
     if coordinator.sending:
         return False

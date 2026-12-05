@@ -2,6 +2,21 @@
   "config": {
     "step": {
       "user": {
+        "title": "Set up Inu",
+        "menu_options": {
+          "wake_pc": "Turn on PC (Wake-on-LAN)",
+          "account": "Tasks and notifications"
+        }
+      },
+      "wake_pc": {
+        "title": "Turn on PC",
+        "description": "Enter the MAC address of the PC’s Ethernet adapter. Home Assistant sends the wake packet on your local network.",
+        "data": {
+          "name": "PC name",
+          "wake_mac": "MAC address"
+        }
+      },
+      "account": {
         "title": "Connect Inu",
         "description": "In Inu, open [Settings → Integrations → Home Assistant](https://inuwithyou.com/?page=settings&section=integrations&integration=homeassistant) and create a connection key. Paste it here.",
         "data": {
@@ -19,11 +34,27 @@
     "error": {
       "invalid_auth": "This key is invalid, expired or revoked. Create a new one in Inu Settings.",
       "cannot_connect": "Inu could not be reached. Check your connection and try again.",
-      "wrong_account": "This key belongs to another Inu account."
+      "wrong_account": "This key belongs to another Inu account.",
+      "invalid_mac": "Enter a valid PC MAC address, such as 02:11:22:33:44:55.",
+      "invalid_pc_name": "Enter a PC name with up to 48 characters."
     },
     "abort": {
       "already_configured": "This Inu account is already connected.",
       "reauth_successful": "Inu is connected again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Turn on PC",
+        "description": "Keep the default for your local network. Enter your private subnet’s broadcast address when needed.",
+        "data": {
+          "wake_broadcast": "IPv4 broadcast address"
+        }
+      }
+    },
+    "error": {
+      "invalid_broadcast": "Enter a local IPv4 address, such as 192.168.1.255."
     }
   },
   "entity": {
@@ -54,6 +85,11 @@
           "uncertain": "Still checking",
           "queued": "Saved in Inu"
         }
+      }
+    },
+    "button": {
+      "turn_on_pc": {
+        "name": "Turn on PC"
       }
     }
   },
@@ -98,6 +134,11 @@
           "description": "Only needed when more than one account is connected."
         }
       }
+    }
+  },
+  "exceptions": {
+    "wake_send_failed": {
+      "message": "Home Assistant could not send the Wake-on-LAN packet."
     }
   }
 }

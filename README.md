@@ -1,14 +1,27 @@
 # Inu for Home Assistant
 
 Complete one Inu task by its full name or send a notification to your Inu inbox.
-This HACS integration needs an Inu account and a connection key.
+Tasks and notifications require an Inu account and a connection key.
 
 ## Set up
 
 1. Add `https://github.com/lyss-world/inu-home-assistant` to HACS as an **Integration**.
 2. Download **Inu** and restart Home Assistant.
 3. In Inu Settings → Integrations → Home Assistant, create a connection key with the permissions you want.
-4. In Home Assistant, choose **Settings → Devices & services → Add integration → Inu** and paste the key.
+4. In Home Assistant, choose **Settings → Devices & services → Add integration → Inu** select **Tasks and notifications** and paste the key.
+
+## Turn on a PC
+
+Update **Inu** to 1.0.7 in HACS and restart Home Assistant. If you already use Inu for tasks and notifications, keep that integration entry. Add a separate entry for each PC.
+
+1. Copy the PC’s Ethernet MAC address from **Inu for Windows → Home Assistant → PC controls**.
+2. In Home Assistant, add **Inu** again and select **Turn on PC (Wake-on-LAN)**. Enter a PC name and the MAC address.
+3. Use **Turn on PC** on the new device or select the button in an automation.
+
+Home Assistant broadcasts the packet on its local network. The PC must support
+Wake-on-LAN in the intended power state. The MAC address is stored in Home
+Assistant. The wake button works independently of the connection key and Windows
+companion. If you need a specific local subnet, set its IPv4 broadcast address in the PC entry’s options. **Shut down PC** is available through the existing optional MQTT setup.
 
 ## Use
 
@@ -17,7 +30,7 @@ This HACS integration needs an Inu account and a connection key.
 - **Automation → Inu → Complete task:** Fill in **Task name**. To reuse the result, set the response variable to `inu_result` and use `{{ inu_result.feedback }}`.
 - **Last result** shows the latest outcome. Inu checks a missing confirmation automatically.
 
-Update through HACS and restart Home Assistant. Existing connection keys and automation action IDs work with the update.
+Existing connection keys and automation action IDs work with the HACS update.
 
 ## Data and access
 

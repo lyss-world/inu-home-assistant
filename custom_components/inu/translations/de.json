@@ -2,6 +2,21 @@
   "config": {
     "step": {
       "user": {
+        "title": "Inu einrichten",
+        "menu_options": {
+          "wake_pc": "PC einschalten (Wake-on-LAN)",
+          "account": "Tasks und Hinweise"
+        }
+      },
+      "wake_pc": {
+        "title": "PC einschalten",
+        "description": "Gib die MAC-Adresse des Ethernet-Adapters ein. Home Assistant sendet das Paket im lokalen Netz.",
+        "data": {
+          "name": "PC-Name",
+          "wake_mac": "MAC-Adresse"
+        }
+      },
+      "account": {
         "title": "Inu verbinden",
         "description": "Öffne in Inu [Settings → Integrations → Home Assistant](https://inuwithyou.com/?page=settings&section=integrations&integration=homeassistant) und erstelle einen Verbindungsschlüssel. Füge ihn hier ein.",
         "data": {
@@ -19,11 +34,27 @@
     "error": {
       "invalid_auth": "Der Schlüssel ist ungültig, abgelaufen oder widerrufen. Erstelle einen neuen in Inu.",
       "cannot_connect": "Inu ist nicht erreichbar. Prüfe die Verbindung und versuche es erneut.",
-      "wrong_account": "Dieser Schlüssel gehört zu einem anderen Inu-Konto."
+      "wrong_account": "Dieser Schlüssel gehört zu einem anderen Inu-Konto.",
+      "invalid_mac": "Gib eine gültige MAC-Adresse ein, z. B. 02:11:22:33:44:55.",
+      "invalid_pc_name": "Gib einen PC-Namen mit bis zu 48 Zeichen ein."
     },
     "abort": {
       "already_configured": "Dieses Inu-Konto ist bereits verbunden.",
       "reauth_successful": "Inu ist wieder verbunden."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PC einschalten",
+        "description": "Belasse die Standardadresse für das lokale Netz. Trage bei Bedarf die private Broadcast-Adresse deines Subnetzes ein.",
+        "data": {
+          "wake_broadcast": "IPv4-Broadcast-Adresse"
+        }
+      }
+    },
+    "error": {
+      "invalid_broadcast": "Gib eine lokale IPv4-Adresse ein, z. B. 192.168.1.255."
     }
   },
   "entity": {
@@ -54,6 +85,11 @@
           "uncertain": "Inu prüft die letzte Aktion",
           "queued": "Hinweis gesendet"
         }
+      }
+    },
+    "button": {
+      "turn_on_pc": {
+        "name": "PC einschalten"
       }
     }
   },
@@ -98,6 +134,11 @@
           "description": "Nur bei mehreren verbundenen Konten nötig."
         }
       }
+    }
+  },
+  "exceptions": {
+    "wake_send_failed": {
+      "message": "Home Assistant konnte das Wake-on-LAN-Paket nicht senden."
     }
   }
 }
